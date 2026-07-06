@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Song of the Whales — a living map of the deep</title>
+  <meta name="description" content="Every real whale sighting on Earth, animated through the year to reveal their migrations — with each species' song." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐋</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="whale-mark">🐋</div>
+      <h1>SONG OF THE WHALES</h1>
+      <p id="loader-status">Diving for whales…</p>
+    </div>
+  </div>
+
+  <div id="scene"></div>
+
+  <header id="topbar" class="hidden">
+    <div class="brand">🐋 SONG OF THE WHALES</div>
+    <div class="tagline">Every dot is a real whale, seen at sea. Watch the year turn — and watch them move.</div>
+    <a class="source" href="https://www.gbif.org" target="_blank" rel="noopener">
+      <span class="pulse"></span><b id="total-count" data-n="0">…</b>&nbsp;sightings · live from GBIF
+    </a>
+  </header>
+
+  <aside id="left-panel" class="hidden">
+    <h2>The singers</h2>
+    <p class="panel-sub">Tap one to follow it — and hear its call.</p>
+    <div id="species-list"></div>
+    <p class="panel-foot">Sightings: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> open data. Songs are synthesized impressions of each species' real voice.</p>
+  </aside>
+
+  <aside id="detail" class="hidden-hard">
+    <button id="d-close" aria-label="Close">✕</button>
+    <h2 id="d-name">—</h2>
+    <div id="d-sci" class="d-sci"></div>
+    <div class="d-stat"><span>📏</span><b id="d-size"></b></div>
+    <p id="d-fact" class="d-fact"></p>
+    <div class="d-mig-wrap">
+      <div class="d-mig-label">🧭 Migration</div>
+      <p id="d-mig" class="d-mig"></p>
+    </div>
+    <div id="d-records" class="d-records"></div>
+    <button id="replay">🔊 Play its song again</button>
+  </aside>
+
+  <div id="singing" class="hidden-hard"><span>…</span></div>
+
+  <footer id="timebar" class="hidden">
+    <button id="play">⏸</button>
+    <div class="time-wrap">
+      <div class="time-head">Month <b id="month-label">Jan</b> — the whales' year</div>
+      <input type="range" id="month-slider" min="1" max="12.99" step="0.01" value="1" />
+      <div class="time-scale"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div>
+    </div>
+  </footer>
+
+  <div id="fabs" class="hidden">
+    <button id="mute" title="Sound on / off">🔊</button>
+  </div>
+
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
